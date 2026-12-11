@@ -44,7 +44,7 @@ kk-mock1/podinfo        6.13.0          6.13.0          Podinfo Helm chart for K
 kk-mock1/podinfo        6.12.0          6.12.0          Podinfo Helm chart for Kubernetes
 ```
 
-## Upgade chart to specific version
+## Upgade chart to specific version in kk-ns namespace
 
 ```
 helm upgrade kk-mock1 kk-mock1/podinfo --version 6.11.2 -n kk-ns
