@@ -1,0 +1,37 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  creationTimestamp: null
+  labels:
+    run: mc-pod
+  name: mc-pod
+  namespace: mc-namespace
+spec:
+  containers:
+  - args:
+    - sh
+    - -c
+    - while true; do date >> /var/log/shared/date.log; sleep 1; done
+    image: busybox:1
+    name: mc-pod-2
+    resources: {}
+    volumeMounts:
+      - mountPath: /var/log/shared
+        name: shared-volume
+  - name: mc-pod-3
+    image: busybox:1
+    volumeMounts:
+      - mountPath: /var/log/shared
+        name: shared-volume
+    command: ["cat", "/var/log/shared/date.log"]
+  - name: mc-pod-1
+    image: nginx:1-alpine
+    env:
+      - name: NODE_NAME
+        value: controlplane
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+  volumes:
+    - name: shared-volume
+      emptyDir: {}
+status: {}
