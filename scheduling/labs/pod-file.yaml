@@ -16,7 +16,7 @@ spec:
   volumes:
   - name: db-config-volume
     configMap:
-      name: db-config-file
+      name: db-data
   dnsPolicy: ClusterFirst
   restartPolicy: Always
 status: {}
