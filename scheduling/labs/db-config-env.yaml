@@ -1,0 +1,11 @@
+apiVersion: v1
+data:
+  DB_HOST: 10.10.10.10
+  DB_USER: admin
+kind: ConfigMap
+metadata:
+  creationTimestamp: "2026-12-05T20:05:40Z"
+  name: db-config-env
+  namespace: default
+  resourceVersion: "5150774"
+  uid: 75b49105-5162-41c6-9565-7bdf02534b0e

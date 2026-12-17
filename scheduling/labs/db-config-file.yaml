@@ -1,0 +1,14 @@
+apiVersion: v1
+data:
+  db.json: |-
+    {
+        "server": "10.10.10.1",
+        "username": "mickey"
+    }
+kind: ConfigMap
+metadata:
+  creationTimestamp: "2026-12-05T20:19:56Z"
+  name: db-config-file
+  namespace: default
+  resourceVersion: "5152388"
+  uid: 7d9fe2c2-4343-4a45-8662-01bdca8830e4
