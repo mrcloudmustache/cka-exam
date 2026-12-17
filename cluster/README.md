@@ -255,6 +255,73 @@ ff67c464b5276       0eb506280f9bc       5 days ago          Running             
 0e6c3268f9af4       08616d26b8e74       2 months ago        Running             calico-node               0                   6db91db2df2eb       calico-node-rfpsp   
 ```
 
+## Install Cluster with Kubeadm
+
+### sysctl params required by setup, params persist across reboots
+sudo su -
+cat <<EOF > /etc/modules-load.d/k8s.conf
+overlay
+br_netfilter
+EOF
+
+modprobe overlay
+modprobe br_netfilter
+
+cat <<EOF > /etc/sysctl.d/k8s.conf
+net.bridge.bridge-nf-call-iptables  = 1
+net.bridge.bridge-nf-call-ip6tables = 1
+net.ipv4.ip_forward                 = 1
+EOF
+
+### Apply sysctl params without reboot
+sysctl --system
+
+### Apply sysctl params without reboot
+sysctl --system
+
+### Kubeadm 1.36
+sudo apt-get update
+sudo apt-get install -y apt-transport-https ca-certificates curl gpg
+
+curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.36/deb/Release.key | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+
+echo 'deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v1.36/deb/ /' | sudo tee /etc/apt/sources.list.d/kubernetes.list
+
+sudo apt-get update
+sudo apt-get install -y kubelet kubeadm kubectl
+sudo apt-mark hold kubelet kubeadm kubectl
+
+### Install containerd
+sudo apt-get update
+sudo apt install -y containerd
+
+### Cgroups drivers
+ps -p 1 
+
+sudo su -
+mkdir -p /etc/containerd
+containerd config default > /etc/containerd/config.toml
+sed -i 's/SystemdCgroup = false/SystemdCgroup = true/' /etc/containerd/config.toml
+systemctl restart containerd
+
+sudo kubeadm init --apiserver-advertise-address 172.31.93.154 --pod-network-cidr="10.244.0.0/16" --upload-certs
+
+### Configure kubectl
+mkdir -p $HOME/.kube
+sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+sudo chown $(id -u):$(id -g) $HOME/.kube/config
+kubectl get nodes
+
+### Join command
+kubeadm token create --print-join-command
+
+sudo kubeadm join 172.31.93.154:6443 --token tatky9.cimlgulsw6awtgls --discovery-token-ca-cert-hash sha256:49d6e0dcc886911f2533df223cd616e85222c28fbe65cae4e9e71d9cf6410993
+
+### CNI install
+kubectl apply -f https://github.com/flannel-io/flannel/releases/latest/download/kube-flannel.yml
+
+
+
 
 
 
