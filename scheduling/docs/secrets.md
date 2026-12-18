@@ -21,3 +21,18 @@ data:
   pwd: czNjcmUh
 ```
 
+## Use stringData to clear text values
+
+When using ```data``` you must provide a base64 encoded value
+```
+apiVersion: v1
+kind: Secret
+metadata:
+  name: secret-ssh-auth
+type: kubernetes.io/ssh-auth
+stringData:
+  # the data is abbreviated in this example
+  ssh-privatekey: |
+    RSA#1234
+```
+
