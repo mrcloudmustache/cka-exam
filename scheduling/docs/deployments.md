@@ -75,3 +75,8 @@ kubectl annotate deployments.apps nginx-deploy kubernetes.io/change-cause="Updat
 ```
 kubectl rollout undo deployment/nginx-deploy --to-revision=1
 ```
+
+## Manually scale deployment
+```
+kubectl scale deployment nginx-deploy --replicas=4
+```
