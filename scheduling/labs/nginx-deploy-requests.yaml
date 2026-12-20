@@ -17,7 +17,7 @@ metadata:
   labels:
     app: nginx-deploy
   name: nginx-deploy
-  namespace: default
+  namespace: team-awesome
   resourceVersion: "5919112"
   uid: dc46d514-ceef-4e1a-9a5b-f3929f2f1e98
 spec:
