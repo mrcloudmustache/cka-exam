@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  creationTimestamp: null
+  labels:
+    run: nginx-selector-1
+  name: nginx-selector-1
+spec:
+  nodeSelector:
+    disk: ssd
+  containers:
+  - image: nginx
+    name: nginx-selector-1
+    resources:
+      requests:
+        cpu: "0.5"
+        memory: "250Mi"
+      limits:
+        cpu: "1"
+        memory: "1Gi"
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}
